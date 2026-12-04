@@ -151,11 +151,15 @@ def main():
     if len(sys.argv) >= 3:
         in_path, out_path = sys.argv[1], sys.argv[2]
     else:
-        in_dir = "/input"
+        # The grader mounts the case at /input and expects the answer at
+        # /output; under the local process driver those mounts are stand-in
+        # directories named by MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR.
+        in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
         names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
         in_path = os.path.join(in_dir, names[0])
         stem = names[0][:-3]
-        out_path = os.path.join("/output", stem + ".out")
+        out_path = os.path.join(out_dir, stem + ".out")
     with open(in_path, "r", encoding="utf-8") as fh:
         snapshot = json.load(fh)
     ranked = rank(snapshot)
