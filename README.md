@@ -4,8 +4,8 @@
 
 # Undervisited Radar
 
-Ranks games under 25,000 visits most likely to pass 100,000 in 30 days. Reads a snapshot from `/input/<id>.in`, writes `{"ranked": [...]}` (max 10 ids) to `/output/<id>.out`.
+Ranks sub-25k games most likely to pass 100k in 30 days. Reads `/input/<id>.in`, writes `{"ranked": [...]}` (max 10) to `/output/<id>.out`.
 
-Method: cap daily counts at 3x the median, fit log(daily) vs day, drop outlier days and refit; forecast 30-day gain at the clamped slope, score log(forecast/needed) plus small bonuses for favorites share, session length and clean fits, minus a penalty for very young games (not in viral weeks). The median log-slope across all games sets the week kind and pick count: dead 0, quiet 2, normal 5, viral 10.
+Log fit on median-capped daily visits, refit without spike days; 30-day forecast vs visits still needed, plus favorites/session/R² bonuses, minus a young-game penalty. Median log-slope sets the week: dead 0, quiet 2, normal 5, viral 10.
 
-Run: `python3 main.py` (or `python3 main.py in.json out.json`). Pure stdlib, deterministic. Grade-local 13/13, score 100.
+`python3 main.py` (or `python3 main.py in.json out.json`). Stdlib only, deterministic. Grade-local 13/13, score 100.
